@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import GoogleTagManager from "@/components/GoogleTagManager";
 import JsonLd from "@/components/JsonLd";
+import MicrosoftClarity from "@/components/MicrosoftClarity";
 import SiteChrome from "@/components/SiteChrome";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/organization";
 import { SITE_DESCRIPTION } from "@/lib/seo";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={`${montserrat.className} flex min-h-full flex-col`}>
         <GoogleTagManager />
+        <MicrosoftClarity />
         <JsonLd
           data={{
             "@context": "https://schema.org",

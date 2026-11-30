@@ -2,12 +2,15 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
+import ClarityTracking from "@/components/ClarityTracking";
 
 export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zlt2jpipdv";
 
 /**
  * Microsoft Clarity (mapas de calor y grabaciones de sesión). Carga en
  * producción y en staging/preview, nunca en desarrollo local ni en /studio.
+ * Incluye etiquetas de pauta y eventos de embudo (ver ClarityTracking).
  */
 export default function MicrosoftClarity() {
   const pathname = usePathname() || "";
@@ -17,8 +20,13 @@ export default function MicrosoftClarity() {
     !pathname.startsWith("/studio");
   if (!enabled) return null;
   return (
-    <Script id="clarity-init" strategy="afterInteractive">
-      {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(CLARITY_ID)});`}
-    </Script>
+    <>
+      <Script id="clarity-init" strategy="afterInteractive">
+        {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(CLARITY_ID)});`}
+      </Script>
+      <Suspense fallback={null}>
+        <ClarityTracking />
+      </Suspense>
+    </>
   );
 }

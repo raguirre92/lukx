@@ -183,7 +183,7 @@ function isPaidMedium(medium: unknown): boolean {
 /**
  * Origen del lead con la atribución de primer contacto del navegador.
  * Google Ads: gclid/gbraid/wbraid, o utm_source google/adwords con medio pagado.
- * ChatGPT Ads: utm_source chatgpt/openai con medio pagado. Lo demás es orgánico,
+ * IA Pagada (chatgpt_ads): utm_source chatgpt/openai con medio pagado. Lo demás es orgánico,
  * incluidos los enlaces de chatgpt.com que llegan con utm_source=chatgpt.com sin medio pagado.
  */
 export function leadOrigin(attr: Record<string, unknown>): LeadOrigin {

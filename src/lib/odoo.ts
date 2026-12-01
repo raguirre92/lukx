@@ -77,7 +77,7 @@ type LeadInput = {
   utmCampaign?: string;
   /** Odoo UTC datetime when the privacy notice was accepted; written once per lead. */
   privacyAcceptedAt?: string;
-  /** First-touch origin → utm.source (Orgánico / Google Ads / ChatGPT Ads). */
+  /** First-touch origin → utm.source (Orgánico / Google Ads / IA Pagada). */
   origin?: LeadOrigin;
   /** x_studio_anuncio; only Residencial, Comercial or Industrial are ever sent. */
   anuncio?: Anuncio | "";

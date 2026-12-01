@@ -337,5 +337,5 @@ integration().catch(error=>{console.error(error);process.exitCode=1;});
   assert.equal(a('',''),'');
   assert.equal(a('video','Otro'),'');
   assert.deepEqual(web.attributionOf({atribucion:{utm_source:'google',gclid:''},gclid:'body'}).gclid,'body');
-  console.log('PASS: origin (Orgánico/Google Ads/ChatGPT Ads) and anuncio mapping, x_web_* mapping matches Odoo selection keys, tracking trimmed, empty comment keeps description, HTML-escaped line breaks.');
+  console.log('PASS: origin (Orgánico/Google Ads/IA Pagada) and anuncio mapping, x_web_* mapping matches Odoo selection keys, tracking trimmed, empty comment keeps description, HTML-escaped line breaks.');
 }

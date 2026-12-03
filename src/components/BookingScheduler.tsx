@@ -68,6 +68,8 @@ export default function BookingScheduler({
   guestName = "",
   onBack,
   trackingPage,
+  onDismiss,
+  hideBackButton = false,
 }: {
   page?: BookingPage;
   initialNeed?: string;
@@ -76,6 +78,8 @@ export default function BookingScheduler({
   guestName?: string;
   onBack?: () => void;
   trackingPage?: string;
+  onDismiss?: () => void;
+  hideBackButton?: boolean;
 }) {
   const [step, setStep] = useState<Step>(resumeToken ? "horario" : "datos");
   const [name, setName] = useState(guestName);
@@ -239,6 +243,15 @@ export default function BookingScheduler({
     } finally {
       setSubmitting(false);
     }
+  }
+
+  function goBack() {
+    if (onBack) {
+      onBack();
+      return;
+    }
+    setStep("datos");
+    setError(null);
   }
 
   if (step === "lista" && confirmed) {
@@ -558,29 +571,34 @@ export default function BookingScheduler({
                   {error}
                 </p>
               ) : null}
-              <div className="mt-6 flex flex-wrap items-center gap-5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (onBack) {
-                      onBack();
-                      return;
-                    }
-                    setStep("datos");
-                    setError(null);
-                  }}
-                  disabled={submitting}
-                  className="cursor-pointer text-sm font-semibold hover:underline disabled:opacity-40"
-                >
-                  Atrás
-                </button>
+              <div className={`mt-6 flex ${hideBackButton ? "w-full flex-col items-center gap-3" : "flex-wrap items-center gap-5"}`}>
+                {hideBackButton ? null : (
+                  <button
+                    type="button"
+                    onClick={goBack}
+                    disabled={submitting}
+                    className="cursor-pointer text-sm font-semibold hover:underline disabled:opacity-40"
+                  >
+                    Atrás
+                  </button>
+                )}
                 <button
                   type="submit"
                   disabled={!selectedStart || submitting}
-                  className="btn-green disabled:cursor-not-allowed disabled:opacity-40"
+                  className={`btn-green disabled:cursor-not-allowed disabled:opacity-40${hideBackButton ? " w-full" : ""}`}
                 >
                   {submitting ? "Confirmando…" : "Confirmar cita"}
                 </button>
+                {onDismiss ? (
+                  <button
+                    type="button"
+                    onClick={onDismiss}
+                    disabled={submitting}
+                    className="cursor-pointer text-center text-sm text-lukx-muted underline disabled:opacity-40"
+                  >
+                    En otro momento
+                  </button>
+                ) : null}
               </div>
             </div>
           </div>

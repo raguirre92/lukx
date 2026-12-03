@@ -679,19 +679,23 @@ export default function ResidencialSpaceQuote({
                 ) : null}
                 {phase === "cita" && token ? (
                   <div className="mt-5">
-                    <BookingScheduler
-                      resumeToken={token}
-                      guestName={name}
-                      trackingPage={pagePath}
-                      onBack={() => go("comentarios")}
-                      onScheduled={() => {
-                        setBooked(true);
-                        pushDataLayer("schedule_appointment", { pagina: pagePath, ciudad: city === "Otro" ? answers.ciudad_otra : city });
-                      }}
-                    />
+                    <div className="border border-black/10 bg-white">
+                      <BookingScheduler
+                        resumeToken={token}
+                        guestName={name}
+                        trackingPage={pagePath}
+                        onBack={() => go("comentarios")}
+                        onDismiss={booked ? undefined : closeModal}
+                        hideBackButton
+                        onScheduled={() => {
+                          setBooked(true);
+                          pushDataLayer("schedule_appointment", { pagina: pagePath, ciudad: city === "Otro" ? answers.ciudad_otra : city });
+                        }}
+                      />
+                    </div>
                     {booked ? null : (
                       <div className="mt-4">
-                        <button type="button" onClick={closeModal} className="inline-flex cursor-pointer items-center justify-center border border-lukx-charcoal/30 px-6 py-3 text-sm font-semibold text-lukx-charcoal transition hover:bg-lukx-light">En otro momento</button>
+                        <button type="button" disabled={submitting} onClick={() => go("comentarios")} className="cursor-pointer text-sm font-semibold hover:underline disabled:opacity-40">Atrás</button>
                       </div>
                     )}
                   </div>

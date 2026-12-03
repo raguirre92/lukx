@@ -9,7 +9,7 @@ import { brandedPage } from "@/lib/seo";
 export const metadata: Metadata = brandedPage({
   title: "Contacto",
   description:
-    "Contacta a Lukx: Oficina +52 81 8340 1975, Celular +52 81 1524 9123, hola@lukx.com.mx. Miguel Nieto#306, Nuevas colonias, Monterrey.",
+    "Contacta a Lukx: Oficina +52 81 8340 1975, Celular +52 81 1623 4403, hola@lukx.com.mx. Miguel Nieto#306, Nuevas colonias, Monterrey.",
   path: "/contacto",
 });
 

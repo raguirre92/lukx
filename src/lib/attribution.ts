@@ -80,11 +80,29 @@ export function captureAttribution(): Attribution {
 type DataLayerValue = string | number | boolean | Record<string, string> | undefined;
 type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
 
+/** Eventos de conversión que llevan `event_id` para deduplicar Pixel y API de Conversiones de Meta. */
+const EVENT_ID_EVENTS = new Set([
+  "generate_lead",
+  "schedule_appointment",
+  "click_telefono",
+  "click_whatsapp",
+  "click_email",
+]);
+
+function newEventId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
 export function pushDataLayer(event: string, params: Record<string, DataLayerValue> = {}) {
   if (typeof window === "undefined") return;
   const w = window as DataLayerWindow;
   w.dataLayer = w.dataLayer || [];
-  w.dataLayer.push({ event, ...params });
+  const payload: Record<string, DataLayerValue> = { event, ...params };
+  if (EVENT_ID_EVENTS.has(event) && !payload.event_id) payload.event_id = newEventId();
+  w.dataLayer.push(payload);
 }
 
 /** Teléfono a E.164: 10 dígitos de México → +52…; si ya trae + o lada 52, se respeta. */

@@ -457,7 +457,7 @@ export default function ResidencialSpaceQuote({
 
               {error && !open ? <p className="text-sm text-red-600" role="alert">{error}</p> : null}
               <button type="submit" disabled={submitting} className="btn-green w-full disabled:opacity-50">
-                {submitting ? "Guardando…" : "Agendar asesoría"}
+                {submitting ? "Guardando…" : "Más información"}
               </button>
               <label className="flex items-start gap-3 text-sm text-lukx-charcoal">
                 <input type="checkbox" required checked={privacy} onChange={(event) => setPrivacy(event.target.checked)} className="mt-1 size-4 accent-lukx-green-btn" />
@@ -589,13 +589,13 @@ export default function ResidencialSpaceQuote({
         <div className="mx-auto max-w-2xl">
           <h2 data-no-split className="text-balance font-display text-4xl leading-none md:text-6xl">{content?.closeTitle ?? "Diseñemos la energía de tu casa"}</h2>
           <p className="mx-auto mt-4 max-w-lg text-white/90">{content?.closeText ?? "Agenda una asesoría sin costo con nuestro equipo. Analizamos tu consumo, resolvemos tus dudas y te recomendamos la solución adecuada para tu hogar."}</p>
-          <button type="button" onClick={openQuote} className="btn-green mt-7">Agendar asesoría</button>
+          <button type="button" onClick={openQuote} className="btn-green mt-7">Más información</button>
         </div>
       </section>
 
       {showMobileCta && !open && !contactOpen ? (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-          <button type="button" onClick={openQuote} className="btn-green w-full">Agendar asesoría</button>
+          <button type="button" onClick={openQuote} className="btn-green w-full">Más información</button>
         </div>
       ) : null}
 
@@ -661,11 +661,11 @@ export default function ResidencialSpaceQuote({
                     <div className="quote-bar h-full bg-lukx-green" style={{ width: `${(stepNumber / stepCount) * 100}%` }} />
                   </div>
                   <div className="mt-5">
-                    <AdvisorBubble text={question?.bubble ?? (phase === "cita" ? "Elige el día y la hora. La asesoría es por llamada o videollamada." : "Si tienes dudas o algo más que contarnos, puedes dejarlo aquí.")} />
+                    <AdvisorBubble text={question?.bubble ?? (phase === "cita" ? "Agenda una cita con nosotros" : "Si tienes dudas o algo más que contarnos, puedes dejarlo aquí.")} />
                   </div>
                 </>
               )}
-              <div key={phase} ref={questionRef} tabIndex={-1} role="group" aria-label={question?.title ?? (phase === "cita" ? "Agenda tu asesoría" : "Comentarios")} className="quote-step outline-none" style={{ outline: "none" }}>
+              <div key={phase} ref={questionRef} tabIndex={-1} role="group" aria-label={question?.title ?? (phase === "cita" ? "Agenda una cita con nosotros" : "Comentarios")} className="quote-step outline-none" style={{ outline: "none" }}>
                 {question ? <QuestionStep key={phase} question={question} value={answers[question.id]} disabled={submitting} onPick={(value) => void pickQuestion(question.id, value)} onBack={stepNumber > 1 ? () => go(phases[stepNumber - 2]) : undefined} /> : null}
                 {phase === "comentarios" ? (
                   <form className="mt-5" onSubmit={(event) => { event.preventDefault(); void finishProfile(); }}>
@@ -689,6 +689,11 @@ export default function ResidencialSpaceQuote({
                         pushDataLayer("schedule_appointment", { pagina: pagePath, ciudad: city === "Otro" ? answers.ciudad_otra : city });
                       }}
                     />
+                    {booked ? null : (
+                      <div className="mt-4">
+                        <button type="button" onClick={closeModal} className="inline-flex cursor-pointer items-center justify-center border border-lukx-charcoal/30 px-6 py-3 text-sm font-semibold text-lukx-charcoal transition hover:bg-lukx-light">En otro momento</button>
+                      </div>
+                    )}
                   </div>
                 ) : null}
               </div>

@@ -219,7 +219,7 @@ export default function ExitIntentLead({
               </label>
               {error ? <p className="text-sm text-red-600" role="alert">{error}</p> : null}
               <button type="submit" disabled={submitting} className="btn-green w-full disabled:opacity-50">
-                {submitting ? "Guardando…" : "Enviar"}
+                {submitting ? "Guardando…" : "Más información"}
               </button>
               <label className="flex items-start gap-3 text-sm">
                 <input type="checkbox" required checked={privacy} onChange={(event) => setPrivacy(event.target.checked)} className="mt-1 size-4 accent-lukx-green-btn" />

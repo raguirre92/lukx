@@ -105,6 +105,7 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|api/revalidate|favicon\\.ico|icon(?:\\.png)?|apple-icon(?:\\.png)?|icon-192\\.png|icons/|manifest\\.webmanifest|site\\.webmanifest|manifest\\.json).*)",
+    // Páginas, APIs y /wp-content (410 de PDFs viejos). Fuera: estáticos de public/ y de Next.
+    "/((?!_next/static|_next/image|api/revalidate|favicon\\.ico|icon(?:\\.png)?|apple-icon(?:\\.png)?|icon-192\\.png|icons/|images/|videos/|manifest\\.webmanifest|site\\.webmanifest|manifest\\.json|.*\\.(?:jpg|jpeg|png|gif|webp|svg|ico|mp4|webm|woff2?|ttf|otf)$).*)",
   ],
 };

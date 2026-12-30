@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 import { getBlogCategory, getBlogPosts, getPublishedCategorySlugs } from "@/lib/cms";
 import { absoluteUrl, formatContentDate, pageMetadata } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ slug: string }> };
 

@@ -3,6 +3,8 @@ import { getSitemapEntries } from "@/lib/cms";
 import { SITE_URL } from "@/lib/organization";
 import { isProductionDeploy } from "@/sanity/env";
 
+export const revalidate = 86400;
+
 const STATIC_PATHS = [
   "/",
   "/blog",

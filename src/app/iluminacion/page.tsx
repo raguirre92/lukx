@@ -7,7 +7,7 @@ import iluminacion from "../../../content/iluminacion.json";
 import { getPortfolioProjects } from "@/lib/cms";
 import { brandedPage } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export const metadata: Metadata = brandedPage({
   title: "Diseño e instalación de proyectos de iluminación",

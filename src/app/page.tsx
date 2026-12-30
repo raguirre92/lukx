@@ -15,7 +15,7 @@ export const metadata = brandedPage({
   absolute: true,
 });
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export default async function HomePage() {
   const [projects, posts] = await Promise.all([getPortfolioProjects(), getBlogPosts()]);

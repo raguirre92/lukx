@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 import { getBlogPosts } from "@/lib/cms";
 import { absoluteUrl, formatContentDate, pageMetadata } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export const metadata = pageMetadata({
   title: "Blog | Lukx",

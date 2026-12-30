@@ -10,7 +10,7 @@ export const metadata = {
   description: industrialQuote.sub,
 };
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export default function Page() {
   return <SegmentLanding segment="industrial" pagePath="/lp/industrial" />;

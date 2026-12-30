@@ -2,6 +2,9 @@ import { draftMode } from "next/headers";
 import type { QueryParams } from "next-sanity";
 import { client } from "@/sanity/lib/client";
 
+/** Respaldo diario si el webhook de Sanity no llega. Publicar revalida por tags. */
+export const SANITY_REVALIDATE_SECONDS = 86400;
+
 export async function sanityFetch<T>({
   query,
   params = {},
@@ -19,7 +22,7 @@ export async function sanityFetch<T>({
       perspective: preview && token ? "previewDrafts" : "published",
       useCdn: !(preview && token),
       stega: preview && Boolean(token),
-      next: { revalidate: preview ? 0 : 300, tags },
+      next: { revalidate: preview ? 0 : SANITY_REVALIDATE_SECONDS, tags },
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "error de Sanity";
@@ -33,7 +36,7 @@ export async function sanityFetchPublished<T>(query: string, params: QueryParams
     return await client.withConfig({ useCdn: false }).fetch<T>(query, params, {
       perspective: "published",
       stega: false,
-      next: { revalidate: 300, tags: ["post", "project", "category"] },
+      next: { revalidate: SANITY_REVALIDATE_SECONDS, tags: ["post", "project", "category", "author"] },
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "error de Sanity";

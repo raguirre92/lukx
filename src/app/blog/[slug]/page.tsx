@@ -10,7 +10,7 @@ import { getBlogPost, getBlogPosts, getContentSlugs } from "@/lib/cms";
 import { ORGANIZATION_ID, SITE_URL } from "@/lib/organization";
 import { formatContentDate, pageMetadata, postCanonical } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ slug: string }> };
 

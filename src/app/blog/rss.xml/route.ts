@@ -2,7 +2,7 @@ import { getBlogPosts } from "@/lib/cms";
 import { SITE_URL } from "@/lib/organization";
 import { postCanonical } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 function escapeXml(value: string) {
   return value
